@@ -41,6 +41,15 @@ public class PinaAdventure extends ApplicationAdapter {
 
     private ModelInstance tree5Trunk;
     private ModelInstance tree5Leaves;
+    private Model pinaBodyModel;
+    private ModelInstance pinaBody;
+    private Model pinaHeadModel;
+    private ModelInstance pinaHead;
+    private Model pinaEyeModel;
+
+    private ModelInstance pinaLeftEye;
+    private ModelInstance pinaRightEye;
+
 
 
     @Override
@@ -287,6 +296,111 @@ public class PinaAdventure extends ApplicationAdapter {
             4f,
             -8f
         );
+
+        // ==================================================
+        // PINA BODY MATERIAL
+        // ==================================================
+
+        Material pinaBodyMaterial = new Material(
+            ColorAttribute.createDiffuse(
+                new Color(
+                    0.75f,
+                    0.75f,
+                    0.78f,
+                    1f
+                )
+            )
+        );
+        // ==================================================
+        // PINA BODY MODEL
+        // ==================================================
+
+        pinaBodyModel = modelBuilder.createBox(
+            2f,
+            2.5f,
+            1.5f,
+            pinaBodyMaterial,
+            VertexAttributes.Usage.Position
+                | VertexAttributes.Usage.Normal
+        );
+        pinaBody = new ModelInstance(
+            pinaBodyModel,
+            0f,
+            0.25f,
+            0f
+        );
+        // ==================================================
+        // PINA HEAD MATERIAL
+        // ==================================================
+
+        Material pinaHeadMaterial = new Material(
+            ColorAttribute.createDiffuse(
+                new Color(
+                    0.85f,
+                    0.85f,
+                    0.88f,
+                    1f
+                )
+            )
+        );
+        // ==================================================
+        // PINA HEAD MODEL
+        // ==================================================
+
+        pinaHeadModel = modelBuilder.createBox(
+            1.6f,
+            1.5f,
+            1.4f,
+            pinaHeadMaterial,
+            VertexAttributes.Usage.Position
+                | VertexAttributes.Usage.Normal
+        );
+        pinaHead = new ModelInstance(
+            pinaHeadModel,
+            0f,
+            2.25f,
+            0f
+        );
+        // ==================================================
+        // PINA EYE MATERIAL
+        // ==================================================
+
+        Material pinaEyeMaterial = new Material(
+            ColorAttribute.createDiffuse(
+                Color.BLACK
+            )
+        );
+        // ==================================================
+        // PINA EYE MODEL
+        // ==================================================
+
+        pinaEyeModel = modelBuilder.createSphere(
+            0.35f,
+            0.35f,
+            0.35f,
+            12,
+            12,
+            pinaEyeMaterial,
+            VertexAttributes.Usage.Position
+                | VertexAttributes.Usage.Normal
+        );
+        // ==================================================
+        // PINA EYES
+        // ==================================================
+
+        pinaLeftEye = new ModelInstance(
+            pinaEyeModel,
+            -0.45f,
+            2.35f,
+            0.72f
+        );
+
+        pinaRightEye = new ModelInstance(
+            pinaEyeModel,
+            0.45f,
+            2.35f,
+            0.72f
+        );
     }
 
 
@@ -327,6 +441,25 @@ public class PinaAdventure extends ApplicationAdapter {
         // Ground
         modelBatch.render(
             ground,
+            environment
+        );
+        modelBatch.render(
+            pinaBody,
+            environment
+        );
+        modelBatch.render(
+            pinaHead,
+            environment
+        );
+        // Pina Left Eye
+        modelBatch.render(
+            pinaLeftEye,
+            environment
+        );
+
+        // Pina Right Eye
+        modelBatch.render(
+            pinaRightEye,
             environment
         );
 
@@ -403,5 +536,8 @@ public class PinaAdventure extends ApplicationAdapter {
         groundModel.dispose();
         trunkModel.dispose();
         leavesModel.dispose();
+        pinaBodyModel.dispose();
+        pinaHeadModel.dispose();
+        pinaEyeModel.dispose();
     }
 }
